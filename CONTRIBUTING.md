@@ -11,7 +11,7 @@
 ## 本地开发
 
 ```bash
-git clone git@github.com:nagisa-win/skkill.git
+git clone git@github.com:dev-nagisa/skkill.git
 cd skkill
 npm install
 

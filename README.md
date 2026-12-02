@@ -5,7 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/@steven-y/skkill)](https://www.npmjs.com/package/@steven-y/skkill)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/nagisa-win/skkill/ci.yml?label=ci)](https://github.com/nagisa-win/skkill/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/dev-nagisa/skkill/ci.yml?label=ci)](https://github.com/dev-nagisa/skkill/actions)
 
 ## 概述
 
@@ -194,4 +194,4 @@ skkill publish my-skill --update --scope hub -y
 
 ## 许可证书
 
-[MIT](./LICENSE) © 2026 nagisa-win
+[MIT](./LICENSE) © 2026 dev-nagisa
