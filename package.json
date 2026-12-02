@@ -72,21 +72,21 @@
     "license": "MIT",
     "author": {
         "name": "steven-y",
-        "url": "https://github.com/nagisa-win"
+        "url": "https://github.com/dev-nagisa"
     },
     "contributors": [
         {
-            "name": "nagisa-win",
-            "url": "https://github.com/nagisa-win"
+            "name": "dev-nagisa",
+            "url": "https://github.com/dev-nagisa"
         }
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/nagisa-win/skkill.git"
+        "url": "git+https://github.com/dev-nagisa/skkill.git"
     },
-    "homepage": "https://github.com/nagisa-win/skkill#readme",
+    "homepage": "https://github.com/dev-nagisa/skkill#readme",
     "bugs": {
-        "url": "https://github.com/nagisa-win/skkill/issues"
+        "url": "https://github.com/dev-nagisa/skkill/issues"
     },
     "publishConfig": {
         "access": "public",

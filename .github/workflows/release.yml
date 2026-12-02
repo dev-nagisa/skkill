@@ -97,4 +97,4 @@ jobs:
                   echo "## 🚀 Released v${{ steps.version.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
                   echo "" >> "$GITHUB_STEP_SUMMARY"
                   echo "Package: \`@steven-y/skkill@${{ steps.version.outputs.version }}\`" >> "$GITHUB_STEP_SUMMARY"
-                  echo "Tag: [v${{ steps.version.outputs.version }}](https://github.com/nagisa-win/skkill/releases/tag/v${{ steps.version.outputs.version }})" >> "$GITHUB_STEP_SUMMARY"
+                  echo "Tag: [v${{ steps.version.outputs.version }}](https://github.com/dev-nagisa/skkill/releases/tag/v${{ steps.version.outputs.version }})" >> "$GITHUB_STEP_SUMMARY"
