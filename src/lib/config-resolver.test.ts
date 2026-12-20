@@ -14,7 +14,6 @@ const ENV_KEYS = [
     'SKKILL_LLM_BASE_URL',
     'SKKILL_PUBLISHER_BIN',
     'SKKILL_PUBLISHER_MIN_VERSION',
-    'ANTHROPIC_API_KEY',
     'OPENAI_API_KEY',
 ];
 
@@ -66,9 +65,8 @@ describe('getConfigValue — env > config > default', () => {
     });
 
     it('LLMApiKey: ONLY SKKILL_LLM_API_KEY env is honored (no alias)', () => {
-        process.env.ANTHROPIC_API_KEY = 'anthropic-key';
         process.env.OPENAI_API_KEY = 'openai-key';
-        const config: ConfigFile = { version: 1, llm: { provider: 'anthropic' } };
+        const config: ConfigFile = { version: 1, llm: { provider: 'openai' } };
         expect(getConfigValue(ConfigKey.LLMApiKey, config)).toBeUndefined();
     });
 
@@ -87,7 +85,7 @@ describe('resolveLLMConfig', () => {
         const config: ConfigFile = { version: 1 };
         const r = resolveLLMConfig(config);
         expect(r.provider).toBe(DEFAULT_LLM_PROVIDER);
-        expect(r.model).toBe(DEFAULT_LLM_MODELS.anthropic);
+        expect(r.model).toBe(DEFAULT_LLM_MODELS.openai);
     });
 
     it('picks model default for openai when none specified', () => {

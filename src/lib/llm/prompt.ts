@@ -56,7 +56,7 @@ package.json 硬规则:
 - "description": 一句话中文摘要
 - "author": { "name": "<git user.name 或 'skkill'>" }
 - "keywords": 3-6 个
-- "protocols": { "claudecode": true, "codex": true }
+- "protocols": { "codex": true }
 - "metadata": { "type": "${opts.type}", "version": "0.1.0" }
 
 语言: ${langRules(opts.lang)}
@@ -217,7 +217,7 @@ export function parseGenerateOutput(text: string): import('../../types/llm.js').
     };
 }
 
-// 仅保留作为兜底兼容,openai.ts / anthropic.ts 已不再调用
+// 仅保留作为兜底兼容,openai.ts 已不再调用
 export function parseBriefDetail(text: string): GenerateBriefDetailOutput {
     const detailDoc = text.trim();
     if (!detailDoc) throw new Error('LLM 输出为空');

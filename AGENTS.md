@@ -1,1 +1,1 @@
-See [Claude.md](./CLAUDE.md)
+See [CONTRIBUTING.md](./CONTRIBUTING.md).

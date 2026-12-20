@@ -44,20 +44,18 @@ backend:
 # ---- LLM (create / publish 描述生成用) ----
 # 不填也能用 search / install / validate;只是 create 不可用
 llm:
-  # anthropic | openai
-  provider: anthropic
+  # 目前支持 openai
+  provider: openai
 
-  # API key;不填时也支持 ANTHROPIC_API_KEY / OPENAI_API_KEY 环境变量
-  # apiKey: sk-ant-xxx
+  # API key;不填时也支持 OPENAI_API_KEY 环境变量
+  # apiKey: sk-xxx
 
   # 模型名;留空用 provider 默认
-  # model: claude-sonnet-4-6
+  # model: gpt-4o
 
   # 自定义 API 端点 (用于自部署 / 内网代理 / 国产 LLM 网关)
-  # 留空走 SDK 默认: anthropic → https://api.anthropic.com
-  #                    openai    → https://api.openai.com/v1
+  # 留空默认: openai → https://api.openai.com/v1
   # 例: openai 兼容网关 → https://your-gateway.example.com/v1
-  #     anthropic 代理 → https://your-proxy.example.com
   # baseUrl: https://your-gateway.example.com/v1
 
 # ---- Publisher (publish 到 onetool 用) ----
@@ -77,8 +75,6 @@ publisher:
 
 # ---- Agent adapter (可选) ----
 # agents:
-#   claudecode:
-#     skillsDirOverride: ~/my-claude-skills
 #   codex:
 #     enabled: true
 #   comate:

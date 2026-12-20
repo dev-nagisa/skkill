@@ -1,6 +1,5 @@
 // Agent 标识符联合类型
 export type AgentId =
-    | 'claudecode'
     | 'codex'
     | 'comate'
     | 'opencode'

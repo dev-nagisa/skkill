@@ -1,22 +1,22 @@
 # skkill
 
-> AI Agent Skill 包管理器 — 像 npm 一样管理 Skill,在 Claude Code / Codex / Comate 等多 Agent 间一键共享
+> AI Agent Skill 包管理器 — 像 npm 一样管理 Skill,在 Codex / Comate 等多 Agent 间一键共享
 
 [![npm version](https://img.shields.io/npm/v/@steven-y/skkill)](https://www.npmjs.com/package/@steven-y/skkill)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)](https://nodejs.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/dev-nagisa/skkill/ci.yml?label=ci)](https://github.com/dev-nagisa/skkill/actions)
 
 ## 概述
 
-**skkill** 是一个面向 AI Agent Skill 的跨平台包管理器。它把分散在多个 Agent (Claude Code / Codex / Comate / OpenCode / DeepSeek Harness / Cursor / Aider 等) 的 Skill 统一安装到 `~/.skkill/skills/`,再通过软链接一键分发到目标 Agent,做到一处升级、处处生效。
+**skkill** 是一个面向 AI Agent Skill 的跨平台包管理器。它把分散在多个 Agent (Codex / Comate / OpenCode / DeepSeek Harness / Cursor / Aider 等) 的 Skill 统一安装到 `~/.skkill/skills/`,再通过软链接一键分发到目标 Agent,做到一处升级、处处生效。
 
 后端默认走 [onetool](https://bj.bcebos.com/onetool/skills-json) (百度内网 Skill 平台) 走 BOS zip 下载,自动兜底 GitHub `skill` 关键字搜索。
 
 主要能力:
 
 - **onetool-first 搜索 / 安装** — 优先查 onetool 注册中心,下载后自动写入 `.skill-meta.json` 记录 skill_id;0 结果自动回退 GitHub
-- **骨架 + coding agent 创建** — `init` 生成空 Skill + 内置给 Claude/Codex 的 PROMPT.md,真正内容编辑交给 coding agent
+- **骨架 + coding agent 创建** — `init` 生成空 Skill + 内置给 Codex 等 coding agent 的 PROMPT.md,真正内容编辑交给 coding agent
 - **本地校验** — frontmatter / 命令安全 / 资源可发现性 / 描述质量全查
 - **oneskill 联动发布** — shell out `oneskill create/update` 完成内网发布,自动回写 skill_id
 - **跨 Agent 迁移** — `import` 把别处的 skill 目录 mv 到 `~/.skkill/skills/` 并接管管理
@@ -90,15 +90,15 @@ skkill search llm --backend github           # 只看 GitHub 来源
 ### 安装 + 应用到 Agent
 
 ```bash
-skkill install skill-recommender -a claudecode codex   # 从 onetool 装
-skkill install owner/repo -a claudecode                # 从 GitHub 装
-skkill install https://github.com/owner/repo -a claudecode   # 任意 git URL
+skkill install skill-recommender -a codex          # 从 onetool 装
+skkill install owner/repo -a codex                 # 从 GitHub 装
+skkill install https://github.com/owner/repo -a codex   # 任意 git URL
 ```
 
 安装路径:`~/.skkill/skills/<name>/`。再用 `link` 软链接到 Agent:
 
 ```bash
-skkill link claudecode    # 目标: claudecode | codex | comate | opencode | dsh,也支持 `skkill link all`
+skkill link codex    # 目标: codex | comate | opencode | dsh,也支持 `skkill link all`
 ```
 
 DeepSeek Harness 的全局 Skill 目录是 `$DSH_HOME/skills` (默认 `~/.dsh/skills`)。DSH 会扫描 `<name>/SKILL.md` 目录 bundle 并支持符号链接:
@@ -112,11 +112,11 @@ DSH_HOME=/custom/dsh skkill link dsh   # 自定义 DSH_HOME 时同样生效
 
 ### 从其他 Agent 迁移 Skill
 
-如果你在 Claude Code / Codex / Comate 等其他 Agent 的 `skills/` 目录下已经有现成的 skill 想纳入 skkill 管理:
+如果你在 Codex / Comate 等其他 Agent 的 `skills/` 目录下已经有现成的 skill 想纳入 skkill 管理:
 
 ```bash
-skkill import ~/.claude/skills/dodo-refactor-fe/    # 从 claudecode 接管
-skkill import ~/.codex/skills/my-skill --name my-skill -a claudecode   # 重命名 + 直接链接
+skkill import ~/.codex/skills/my-skill/            # 从 codex 接管
+skkill import ~/.config/opencode/skills/my-skill --name my-skill -a opencode   # 重命名 + 直接链接
 ```
 
 行为:
@@ -134,7 +134,7 @@ skkill import ~/.codex/skills/my-skill --name my-skill -a claudecode   # 重命�
 skkill init my-skill -d "一句话描述用途"
 ```
 
-会在 `~/.skkill/skills/my-skill/` 生成 SKILL.md / package.json / references/ / scripts/ / assets/ 空骨架,并把完整 **"交给 Claude/Codex 的 prompt 模板"** 写到 stdout 和 `PROMPT.md` — 直接复制粘贴给 coding agent 让它继续填充内容即可。
+会在 `~/.skkill/skills/my-skill/` 生成 SKILL.md / package.json / references/ / scripts/ / assets/ 空骨架,并把完整 **"交给 coding agent 的 prompt 模板"** 写到 stdout 和 `PROMPT.md` — 直接复制粘贴给 coding agent 让它继续填充内容即可。
 
 ### 校验 Skill
 
@@ -158,7 +158,6 @@ skkill publish my-skill --update --scope hub -y
 ## 文档
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — 开发规范 / 提 PR 流程
-- [CLAUDE.md](./CLAUDE.md) — 项目级 Claude 协作规则
 
 ## 贡献指南
 
@@ -194,4 +193,4 @@ skkill publish my-skill --update --scope hub -y
 
 ## 许可证书
 
-[MIT](./LICENSE) © 2026 dev-nagisa
+[MITNC-1.0](./LICENSE) © 2026 dev-nagisa

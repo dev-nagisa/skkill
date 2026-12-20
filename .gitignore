@@ -34,5 +34,4 @@ tmp/
 .cache/
 
 # Agents
-.claude
 plan.md

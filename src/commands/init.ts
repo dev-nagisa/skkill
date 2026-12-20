@@ -148,7 +148,7 @@ function buildPromptBody(skillPath: string, name: string): string {
 3. 写 SKILL.md (frontmatter + body: When to use / Steps / References 三段式, 见现有骨架)
 4. 如需脚本/参考文档, 放到对应子目录并在 SKILL.md 用相对路径引用 (如 \`scripts/deploy.sh\`)
 5. 跑 \`skkill validate ${name}\`, 修到 0 error / 0 warn (或仅可接受的 warn)
-6. 跑 \`skkill install ${skillPath.replace(/\/$/, '')}\` 把 skill 链接到目标 agent (claude-code / codex 等)
+6. 跑 \`skkill install ${skillPath.replace(/\/$/, '')}\` 把 skill 链接到目标 agent (codex 等)
 
 ## 编辑禁区
 
@@ -170,7 +170,7 @@ function printPromptToStdout(skillPath: string, name: string, body: string): voi
     const border = '─'.repeat(72);
     console.log('');
     console.log(chalk.bold.cyan(border));
-    console.log(chalk.bold.cyan(`  已生成 PROMPT.md — 把下面这段发给 Claude / Codex / 其他 coding agent`));
+    console.log(chalk.bold.cyan(`  已生成 PROMPT.md — 把下面这段发给 Codex / 其他 coding agent`));
     console.log(chalk.bold.cyan(`  (文件也在 ${path.join(skillPath, 'PROMPT.md')})`));
     console.log(chalk.bold.cyan(border));
     console.log(body);

@@ -1,4 +1,4 @@
-// SKILL.md 的 YAML frontmatter (沿用 Claude Code 规范)
+// SKILL.md 的 YAML frontmatter (沿用 Agent Skill 规范)
 export interface SkillFrontmatter {
     name: string;
     description: string;
