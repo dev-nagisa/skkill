@@ -1,6 +1,6 @@
 import type { SkillPackageJson } from './skill.js';
 
-export type LLMProviderId = 'openai';
+export type LLMProviderId = 'anthropic' | 'openai';
 export type SkillType = 'workflow' | 'api' | 'mixed' | 'reference';
 export type SkillLang = 'zh' | 'en' | 'bilingual';
 

@@ -39,12 +39,12 @@ src/
 ├── commands/         每个 CLI 子命令一个文件
 ├── backends/         Skill 来源: onetool / github / git
 ├── lib/              业务逻辑
-│   ├── llm/          OpenAI provider
+│   ├── llm/          Anthropic / OpenAI provider
 │   ├── skill-rules.ts  本地校验规则
 │   ├── installer.ts  通用安装流
 │   ├── publisher.ts  oneskill 联动
 │   └── searcher.ts   链式搜索
-├── agents/           Agent adapter (codex / comate / …)
+├── agents/           Agent adapter (claude-code / codex / comate / …)
 ├── types/            公共类型
 ├── utils/            工具函数
 └── constants.ts

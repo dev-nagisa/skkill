@@ -10,6 +10,7 @@ export const DEFAULT_BRANCH = 'main';
 
 // ====== Agent 默认 Skills 目录 ======
 export const DEFAULT_SKILLS_DIRS = {
+    claudecode: path.join(os.homedir(), '.claude', 'skills'),
     codex: path.join(os.homedir(), '.codex', 'skills'),
     comate: path.join(os.homedir(), '.comate', 'skills'),
     opencode: path.join(os.homedir(), '.config', 'opencode', 'skills'),
@@ -22,6 +23,7 @@ export const DEFAULT_SKILLS_DIRS = {
 } as const;
 
 export const AGENT_HOME_ENV = {
+    claudecode: 'CLAUDE_CONFIG_DIR',
     codex: 'CODEX_HOME',
     comate: 'COMATE_HOME',
     opencode: 'XDG_CONFIG_HOME',
@@ -40,8 +42,9 @@ export const NPX_SKILL_BIN = ['npx', '--yes', 'skill'];
 export const ONETOOL_BOS_HOST = 'https://bj.bcebos.com/onetool/skills-json';
 
 // ====== LLM 默认 (公开模型名) ======
-export const DEFAULT_LLM_PROVIDER = 'openai';
+export const DEFAULT_LLM_PROVIDER = 'anthropic';
 export const DEFAULT_LLM_MODELS = {
+    anthropic: 'claude-sonnet-4-6',
     openai: 'gpt-4o',
 } as const;
 

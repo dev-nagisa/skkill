@@ -20,8 +20,9 @@ const HARDCODED_DEFAULT: Partial<Record<ConfigKeyName, Primitive>> = {
 };
 
 // LLM provider 单独查 model
-function defaultModelFor(): string {
-    return DEFAULT_LLM_MODELS.openai;
+function defaultModelFor(provider: string): string {
+    if (provider === 'openai') return DEFAULT_LLM_MODELS.openai;
+    return DEFAULT_LLM_MODELS.anthropic;
 }
 
 // 类型化取值
@@ -69,15 +70,15 @@ export function getConfigValue(key: ConfigKeyName, config: ConfigFile): string |
 
 // 取 LLM provider (并按 provider 自动选 model)
 export function resolveLLMConfig(config: ConfigFile): {
-    provider: 'openai';
+    provider: 'anthropic' | 'openai';
     apiKey: string | undefined;
     model: string;
     baseUrl: string | undefined;
 } {
     const provider =
-        (getConfigValue(ConfigKey.LLMProvider, config) as 'openai' | undefined) ?? DEFAULT_LLM_PROVIDER;
+        (getConfigValue(ConfigKey.LLMProvider, config) as 'anthropic' | 'openai' | undefined) ?? DEFAULT_LLM_PROVIDER;
     const apiKey = getConfigValue(ConfigKey.LLMApiKey, config);
-    const model = getConfigValue(ConfigKey.LLMModel, config) || defaultModelFor();
+    const model = getConfigValue(ConfigKey.LLMModel, config) || defaultModelFor(provider);
     const baseUrl = getConfigValue(ConfigKey.LLMBaseUrl, config);
     return { provider, apiKey, model, baseUrl };
 }

@@ -23,4 +23,5 @@ coverage/
 .idea/
 
 # Agents
+.claude/
 plan.md

@@ -6,12 +6,13 @@ export interface AgentConfig {
 }
 
 export interface LLMConfig {
-    provider: 'openai';
+    provider: 'anthropic' | 'openai';
     apiKey?: string;
     model?: string;
     // 自定义端点: 用于内网代理 / 国产 LLM 网关 / 第三方兼容 OpenAI 协议的 endpoint
-    // 默认 https://api.openai.com/v1
+    // anthropic 默认 https://api.anthropic.com; openai 默认 https://api.openai.com/v1
     // 例: openai 兼容网关 → https://your-gateway.example.com/v1
+    //     anthropic 代理 → https://your-proxy.example.com
     baseUrl?: string;
 }
 

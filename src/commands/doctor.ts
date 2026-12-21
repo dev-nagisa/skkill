@@ -1,7 +1,7 @@
 import { execa } from 'execa';
 import fs from 'node:fs/promises';
 import { loadConfig } from '../lib/config.js';
-import { SKKILL_HOME, CONFIG_PATH, DEFAULT_INSTALL_ROOT, DEFAULT_LLM_PROVIDER } from '../constants.js';
+import { SKKILL_HOME, CONFIG_PATH, DEFAULT_INSTALL_ROOT } from '../constants.js';
 import { listEffectiveConfig } from '../lib/config-resolver.js';
 import { pathExists } from '../utils/paths.js';
 import { logger } from '../utils/logger.js';
@@ -82,7 +82,7 @@ export async function doctorCommand(): Promise<void> {
 
     // LLM provider + key 状态 (供 publish 时自动生成 brief-desc/detail-doc)
     const llmEntries = listEffectiveConfig(config).filter(e => e.key.startsWith('llm.'));
-    const llmProvider = llmEntries.find(e => e.key === 'llm.provider')?.value ?? DEFAULT_LLM_PROVIDER;
+    const llmProvider = llmEntries.find(e => e.key === 'llm.provider')?.value ?? 'anthropic';
     const llmKey = llmEntries.find(e => e.key === 'llm.apiKey')?.value;
     checks.push({
         name: 'LLM',
